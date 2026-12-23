@@ -1,0 +1,291 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WrapKit — Paper, Ribbon & Cost, Worked Out Before You Cut</title><meta name="description" content="Measure a parcel once and know exactly how much wrapping paper and ribbon to cut, which roll width wastes least, and what a whole batch of gifts will cost. Free, no signup.">
+<link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#faf3e7;color:#2b1a12}
+:root{--ink:#2b1a12;--terra:#b5502a;--amber:#d9903a;--bronze:#8a5a2b;--cream:#fffaf0;--line:#e5d3b8;--deep:#211208}
+#intro{position:fixed;inset:0;z-index:60;background:var(--deep);color:#faf3e7;display:grid;place-items:center;text-align:center;cursor:pointer;transition:opacity .6s;overflow:hidden}
+#intro.hide{opacity:0;pointer-events:none}
+#intro:before,#intro:after{content:"";position:absolute;background:linear-gradient(90deg,#8a5a2b,#d9903a,#b5502a);animation:ribbon 1.4s both}
+#intro:before{left:0;right:0;top:50%;height:34px;transform-origin:left}
+#intro:after{top:0;bottom:0;left:50%;width:34px;transform-origin:top;animation-delay:.25s}
+@keyframes ribbon{from{transform:scale(0)}to{transform:scale(1)}}
+#intro .in{position:relative;z-index:2;background:rgba(33,18,8,.82);padding:34px 44px;border-radius:24px;backdrop-filter:blur(4px)}
+#intro h1{font-family:Fraunces,serif;font-size:clamp(46px,9vw,86px);margin:0;animation:fadeUp .8s both}
+#intro p{animation:fadeUp .8s .2s both;color:#f0c98a;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.bar{width:210px;height:5px;background:#4a2d18;border-radius:9px;margin:20px auto 6px;overflow:hidden}.bar i{display:block;height:100%;background:#d9903a;animation:load 3.6s linear both}
+@keyframes load{from{width:0}to{width:100%}}@keyframes ken{from{transform:scale(1)}to{transform:scale(1.09)}}@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+header{position:sticky;top:0;z-index:20;background:rgba(250,243,231,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:12px 5vw}
+.logo{font-family:Fraunces,serif;font-size:28px;font-weight:800}.logo span{color:var(--terra)}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;margin-left:16px;font-size:14px}
+.hero{position:relative;overflow:hidden;color:#fff;padding:78px 5vw 58px}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:ken 18s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(33,18,8,.88),rgba(33,18,8,.28))}
+.hero div{position:relative;z-index:2;max-width:720px;animation:fadeUp .8s both}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;color:#f0c98a;font-weight:800;font-size:12px}
+h1,h2{font-family:Fraunces,serif;line-height:1.03}.hero h1{font-size:clamp(42px,7vw,76px);margin:12px 0}.hero p{font-size:18px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:22px 5vw}
+.stat,.card{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(90,50,20,.07)}
+.stat b{font-family:Fraunces,serif;font-size:32px;display:block;color:var(--terra)}.stat span{color:#7a5c42;font-size:13px;font-weight:700}
+section{padding:34px 5vw}section h2{font-size:clamp(30px,4vw,44px);margin:6px 0 8px}.sub{color:#7a5c42;max-width:760px;line-height:1.6}
+.table{display:grid;grid-template-columns:minmax(300px,5fr) 7fr;gap:20px;align-items:start}
+.stage{position:sticky;top:84px;background:linear-gradient(160deg,#2b1a12,#4a2a16);color:#faf3e7;border-radius:26px;padding:26px;overflow:hidden}
+.stage h3{font-family:Fraunces,serif;margin:0 0 4px;font-size:24px}.stage .hint{color:#e8cfa8;font-size:13px;line-height:1.5}
+.parcelwrap{display:grid;place-items:center;padding:34px 0 10px;perspective:700px}
+.parcel{position:relative;background:linear-gradient(145deg,#fff6e6,#ecd9b8);border-radius:8px;box-shadow:22px 26px 40px rgba(0,0,0,.45);transition:width .35s,height .35s}
+.parcel:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:26px;transform:translateX(-50%);background:linear-gradient(90deg,#8a5a2b,#d9903a,#b5502a)}
+.parcel:after{content:"";position:absolute;top:50%;left:0;right:0;height:26px;transform:translateY(-50%);background:linear-gradient(180deg,#8a5a2b,#d9903a,#b5502a)}
+.bow{position:absolute;left:50%;top:50%;width:54px;height:54px;transform:translate(-50%,-50%) rotate(45deg);border:9px solid #b5502a;border-radius:50% 4px 50% 4px;z-index:2;background:rgba(217,144,58,.35)}
+.dimlabel{text-align:center;font-weight:800;color:#f0c98a;margin-top:14px}
+.sheetbox{margin-top:20px;background:rgba(255,250,240,.08);border:1px dashed #a97c50;border-radius:16px;padding:16px}
+.sheet{margin:10px auto;background:repeating-linear-gradient(45deg,#f3e6cf,#f3e6cf 10px,#ecd9b8 10px,#ecd9b8 20px);border:2px solid #d9903a;border-radius:6px;position:relative;transition:width .35s,height .35s}
+.sheet span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:#8a5a2b;font-size:13px;text-align:center;padding:6px}
+.controls{display:grid;gap:16px}
+label{font-size:13px;font-weight:800;color:#7a5c42;display:block;margin-bottom:6px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-weight:700;color:var(--ink)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer;font:inherit;font-size:14px}
+.chip.on{background:var(--terra);color:#fff;border-color:var(--terra)}
+.result{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.result div{background:#f7ead2;border-radius:16px;padding:16px}.result b{font-family:Fraunces,serif;font-size:26px;display:block;color:var(--terra)}.result span{font-size:12px;font-weight:800;color:#7a5c42}
+.verdict{margin-top:14px;background:#2b1a12;color:#faf3e7;border-radius:16px;padding:16px;line-height:1.6}.verdict b{color:#f0c98a}
+button.act{background:var(--terra);color:#fff;border:0;border-radius:14px;padding:14px 20px;font:inherit;font-weight:800;cursor:pointer}
+button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:13px 18px;font:inherit;font-weight:800;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:var(--cream);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+th,td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}th{background:#f7ead2;color:#7a5c42;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+tr:last-child td{border-bottom:0}.del{background:none;border:0;color:var(--terra);font-weight:800;cursor:pointer;font:inherit}
+.rolls{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.roll{text-align:center}.roll b{font-family:Fraunces,serif;font-size:34px;color:var(--terra);display:block}
+.roll.best{outline:3px solid var(--amber)}.badge{display:inline-block;background:var(--amber);color:#2b1a12;font-weight:800;font-size:12px;border-radius:999px;padding:4px 10px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.check{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check input{width:auto;margin-top:3px;accent-color:var(--terra)}.check.done span{color:#9a7c5f;text-decoration:line-through}
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.guides h3{font-family:Fraunces,serif;margin:0 0 8px}.guides p{color:#7a5c42;line-height:1.6;margin:0;font-size:14px}
+.band{position:relative;border-radius:26px;overflow:hidden;color:#fff;padding:64px 6vw;margin:10px 5vw}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:ken 18s ease-in-out infinite alternate}
+.band:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(33,18,8,.85),rgba(33,18,8,.2))}
+.band div{position:relative;z-index:2;max-width:560px}.band h2{margin:0 0 10px}
+footer{padding:34px 5vw;color:#7a5c42;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+#coach{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:40;background:#2b1a12;color:#faf3e7;border-radius:18px;padding:18px 20px;max-width:min(520px,92vw);box-shadow:0 18px 44px rgba(0,0,0,.35);display:none}
+#coach.show{display:block}#coach b{color:#f0c98a}#coach p{margin:6px 0 12px;line-height:1.55}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);z-index:45;background:var(--terra);color:#fff;font-weight:800;border-radius:999px;padding:12px 20px;transition:transform .35s}
+#toast.show{transform:translateX(-50%)}
+@media(max-width:900px){.table,.split{grid-template-columns:1fr}.stage{position:static}.stats,.rolls,.guides{grid-template-columns:1fr 1fr}nav{display:none}}
+@media(max-width:560px){.stats,.rolls,.guides,.result,.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="intro" role="button" aria-label="Skip intro"><div class="in"><p>Measure once · cut once</p><h1>WrapKit</h1><div class="bar"><i></i></div><small>Tap to skip</small></div></div>
+<header><div class="logo">Wrap<span>Kit</span></div><nav><a href="#table">Wrapping table</a><a href="#batch">Cutting list</a><a href="#rolls">Roll widths</a><a href="#finish">Finishing</a><a href="#guides">Guides</a></nav></header>
+<div class="hero"><img src="wrapkit-hero.webp" alt="A beautifully wrapped parcel with terracotta ribbon on a sunlit table" onerror="this.style.display='none'"><div>
+<div class="eyebrow">Gift wrapping, worked out</div><h1>Paper, ribbon &amp; cost — before you cut.</h1>
+<p>Measure the parcel once. WrapKit tells you the exact sheet to cut, how much ribbon the bow really needs, which roll width wastes least, and what wrapping the whole pile will cost. No more sheet that ends 2 cm short.</p>
+</div></div>
+<div class="stats">
+<div class="stat"><b id="stSheet">65 × 50</b><span>cm sheet to cut for this parcel</span></div>
+<div class="stat"><b id="stRibbon">1.80 m</b><span>ribbon, bow included</span></div>
+<div class="stat"><b id="stBatch">4</b><span>parcels on your cutting list</span></div>
+<div class="stat"><b id="stCost">₹292</b><span>to wrap the whole list</span></div>
+</div>
+
+<section id="table"><div class="eyebrow" style="color:var(--terra)">The wrapping table</div><h2>One parcel, measured properly</h2>
+<p class="sub">Length is the longest side, height is how tall the box stands. Everything updates as you type — the parcel and the sheet on the left are drawn to relative scale.</p>
+<div class="table">
+<div class="stage"><h3>Your parcel</h3><div class="hint">Ribbon cross and bow included in the maths, not guessed.</div>
+<div class="parcelwrap"><div class="parcel" id="parcel"><div class="bow" id="bow"></div></div></div>
+<div class="dimlabel" id="dimLabel">30 × 20 × 10 cm</div>
+<div class="sheetbox"><b>Cut this sheet</b><div class="sheet" id="sheet"><span id="sheetLabel">65 × 50 cm</span></div>
+<div class="hint" id="sheetHint">From a 70 cm roll: cut 50 cm off the roll. About 7% of that piece is trim.</div></div>
+</div>
+<div class="controls">
+<div class="card"><label>Start from a common parcel</label><div class="chips" id="presets"></div>
+<div class="grid3" style="margin-top:16px">
+<div><label for="inL">Length (cm)</label><input id="inL" type="number" min="1" max="300" value="30"></div>
+<div><label for="inW">Width (cm)</label><input id="inW" type="number" min="1" max="300" value="20"></div>
+<div><label for="inH">Height (cm)</label><input id="inH" type="number" min="1" max="300" value="10"></div>
+</div>
+<div class="grid2" style="margin-top:14px">
+<div><label for="inShape">Shape</label><select id="inShape"><option value="box">Box</option><option value="cylinder">Cylinder / bottle (width = diameter)</option></select></div>
+<div><label for="inStyle">Ribbon style</label><select id="inStyle"><option value="cross">Classic cross + bow</option><option value="band">Single band + bow</option><option value="none">No ribbon</option></select></div>
+</div></div>
+<div class="card"><div class="grid3">
+<div><label for="inRoll">Roll width (cm)</label><input id="inRoll" type="number" min="10" max="300" value="70"></div>
+<div><label for="inOverlap">Overlap (cm)</label><input id="inOverlap" type="number" min="0" max="30" value="5"></div>
+<div><label for="inBow">Bow allowance (cm)</label><input id="inBow" type="number" min="0" max="200" value="40"></div>
+</div>
+<div class="grid3" style="margin-top:14px">
+<div><label for="inPaperPrice">Paper ₹ / metre of roll</label><input id="inPaperPrice" type="number" min="0" value="60"></div>
+<div><label for="inRibbonPrice">Ribbon ₹ / metre</label><input id="inRibbonPrice" type="number" min="0" value="25"></div>
+<div><label for="inTagPrice">Tag ₹ each</label><input id="inTagPrice" type="number" min="0" value="8"></div>
+</div>
+<div class="result">
+<div><b id="rSheet">65 × 50</b><span>sheet to cut (cm)</span></div>
+<div><b id="rRibbon">180 cm</b><span>ribbon to cut</span></div>
+<div><b id="rCost">₹83</b><span>paper + ribbon + tag</span></div>
+</div>
+<div class="verdict" id="verdict"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+<input id="inName" placeholder="Name for the cutting list, e.g. Book for Amma" style="flex:1;min-width:220px">
+<input id="inQty" type="number" min="1" max="99" value="1" style="width:90px" aria-label="Quantity">
+<button class="act" id="addBtn">Add to cutting list</button>
+</div></div>
+</div></div></section>
+
+<section id="batch"><div class="eyebrow" style="color:var(--terra)">Cutting list</div><h2>The whole pile, one shopping answer</h2>
+<p class="sub">Add every parcel, then buy once: total paper off the roll, total ribbon, tape pieces and tags — using the roll width, overlap and prices set above.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Parcel</th><th>Size (cm)</th><th>Qty</th><th>Sheet each</th><th>Paper off roll</th><th>Ribbon</th><th></th></tr></thead><tbody id="batchBody"></tbody></table></div>
+<div class="result" style="grid-template-columns:repeat(4,1fr)">
+<div><b id="bPaper">1.69 m</b><span>paper to buy (off the roll)</span></div>
+<div><b id="bRibbon">6.36 m</b><span>ribbon to buy</span></div>
+<div><b id="bTape">12</b><span>tape pieces + tags</span></div>
+<div><b id="bCost">₹292</b><span>total wrapping cost</span></div>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+<button class="act" id="copyBtn">Copy shopping summary</button>
+<button class="ghost" id="samplesBtn">Remove sample parcels</button>
+<button class="ghost" id="eraseBtn">Erase everything</button>
+</div></section>
+
+<section id="rolls"><div class="eyebrow" style="color:var(--terra)">Roll widths</div><h2>Which roll wastes least for this parcel?</h2>
+<p class="sub">Same sheet, three common roll widths. A narrower roll can waste nothing if the sheet turns sideways — but you cut a longer piece off it.</p>
+<div class="rolls" id="rollCards"></div></section>
+
+<section id="finish"><div class="split">
+<div class="card"><div class="eyebrow" style="color:var(--terra)">Finishing checklist</div><h2 style="font-size:30px">Crisp corners, every time</h2><div id="checks"></div>
+<p class="sub" id="checkProgress" style="margin-top:12px"></p></div>
+<div class="card"><div class="eyebrow" style="color:var(--terra)">Quick answers</div><h2 style="font-size:30px">Before you cut</h2>
+<p class="sub" id="quickAnswers"></p></div>
+</div></section>
+
+<div class="band"><img src="wrapkit-flatlay.webp" alt="Ribbon spools, kraft tags and wrapping paper arranged on a dark wooden table" onerror="this.style.display='none'"><div>
+<h2>Wrap the pile in one sitting.</h2><p>Cut every sheet first from the list, stack them largest on top, then wrap. Ribbon last, tags truly last — that is when the names get mixed up.</p></div></div>
+
+<section id="guides"><div class="eyebrow" style="color:var(--terra)">Guides</div><h2>Six small skills</h2>
+<div class="guides" id="guideGrid"></div></section>
+<footer><span>WrapKit — free, no signup. Your list stays on this device only.</span><span>Measure twice, cut once.</span></footer>
+<div id="coach"><b id="coachTitle"></b><p id="coachText"></p><button class="act" id="coachNext">Next</button> <button class="ghost" id="coachSkip">Skip</button></div>
+<div id="toast"></div>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var PRESETS=[["Book box",30,20,10],["Mug box",12,12,12],["Shoe box",32,22,12],["Cake box",25,25,15],["Saree box",35,25,6],["Bottle",30,10,10]];
+var CHECKS=["Crease every fold with a thumbnail before taping","Fold the long edge over by 1 cm so no raw edge shows","Centre the parcel — equal paper both ends","Tape the seam first, then the two end flaps","Push end triangles in flat, top flap down last","Ribbon snug, not tight — paper should not pucker","Tag under the ribbon, name facing out"];
+var GUIDES=[
+["The sheet formula","Around the box is twice width plus twice height, plus overlap. Along the box is length plus twice height for the end flaps. That is the whole secret — WrapKit just does it instantly."],
+["Diagonal wrapping","Turn a square sheet 45 degrees and a parcel that looks too big suddenly fits, with the corners meeting neatly on top. Try it when your sheet is a few centimetres short."],
+["Invisible tape","Fold a small loop of tape sticky-side-out under each flap instead of taping on top. The parcel looks shop-wrapped and opens without tearing the paper."],
+["Curling ribbon","Run one blade of the scissors along curling ribbon with your thumb pressing it against the blade. It springs into curls — practise on an offcut first."],
+["Awkward shapes","Put it in a box. A mug, a toy, a bottle in a plain box wraps in two minutes and survives the journey. Tissue paper fills the gaps so nothing rattles."],
+["Paper that survives","Kraft and thicker matte papers hide tape and forgive re-folds. Thin glossy paper shows every crease — save it for small, simple boxes."]];
+var SAMPLES=[{name:"Book box (sample)",l:30,w:20,h:10,qty:1,shape:"box"},{name:"Mug box (sample)",l:12,w:12,h:12,qty:2,shape:"box"},{name:"Saree box (sample)",l:35,w:25,h:6,qty:1,shape:"box"}];
+var state={items:null,checks:{},samples:true};
+try{var saved=JSON.parse(localStorage.getItem("wrapkit_v1")||"null");if(saved)state=saved;}catch(e){}
+if(!state.items)state.items=SAMPLES.slice();
+function save(){try{localStorage.setItem("wrapkit_v1",JSON.stringify(state));}catch(e){}}
+function num(id,fallback){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:fallback;}
+function fmt(n){return Math.round(n).toLocaleString("en-IN");}
+function calc(l,w,h,shape,style,overlap,bow){
+  var sheetA,sheetB,ribbon;
+  if(shape==="cylinder"){sheetA=Math.PI*w+overlap;sheetB=l+w;ribbon=style==="none"?0:(style==="cross"?2*l+2*Math.PI*w:Math.PI*w)+bow;}
+  else{sheetA=2*(w+h)+overlap;sheetB=l+2*h;ribbon=style==="none"?0:(style==="cross"?2*l+2*w+4*h:2*w+2*h)+bow;}
+  return{sheetA:sheetA,sheetB:sheetB,ribbon:ribbon};
+}
+function rollCut(sheetA,sheetB,roll){
+  var options=[];
+  if(sheetA<=roll)options.push({cut:sheetB,turned:false});
+  if(sheetB<=roll)options.push({cut:sheetA,turned:true});
+  if(!options.length)return null;
+  options.sort(function(a,b){return a.cut-b.cut;});
+  var best=options[0];best.waste=Math.max(0,(roll*best.cut-sheetA*sheetB)/(roll*best.cut)*100);return best;
+}
+function settings(){return{roll:num("inRoll",70),overlap:parseFloat($("inOverlap").value)||0,bow:parseFloat($("inBow").value)||0,style:$("inStyle").value,paperPrice:parseFloat($("inPaperPrice").value)||0,ribbonPrice:parseFloat($("inRibbonPrice").value)||0,tagPrice:parseFloat($("inTagPrice").value)||0};}
+function render(){
+  var l=num("inL",30),w=num("inW",20),h=num("inH",10),shape=$("inShape").value,s=settings();
+  var c=calc(l,w,h,shape,s.style,s.overlap,s.bow);
+  var rc=rollCut(c.sheetA,c.sheetB,s.roll);
+  var cost=(rc?rc.cut/100*s.paperPrice:0)+c.ribbon/100*s.ribbonPrice+s.tagPrice;
+  $("stSheet").textContent=Math.ceil(c.sheetA)+" × "+Math.ceil(c.sheetB);
+  $("stRibbon").textContent=(c.ribbon/100).toFixed(2)+" m";
+  $("rSheet").textContent=Math.ceil(c.sheetA)+" × "+Math.ceil(c.sheetB);
+  $("rRibbon").textContent=Math.round(c.ribbon)+" cm";
+  $("rCost").textContent="₹"+fmt(cost);
+  $("dimLabel").textContent=shape==="cylinder"?(l+" cm tall × "+w+" cm across"):(l+" × "+w+" × "+h+" cm");
+  var pw=Math.max(90,Math.min(300,l*7)),ph=Math.max(60,Math.min(210,(shape==="cylinder"?l:w)*6));
+  $("parcel").style.width=pw+"px";$("parcel").style.height=ph+"px";
+  $("bow").style.display=s.style==="none"?"none":"block";
+  var sw=Math.max(110,Math.min(300,c.sheetA*3.4)),sh=Math.max(70,Math.min(230,c.sheetB*3.4));
+  $("sheet").style.width=sw+"px";$("sheet").style.height=sh+"px";
+  $("sheetLabel").textContent=Math.ceil(c.sheetA)+" × "+Math.ceil(c.sheetB)+" cm";
+  if(rc){$("sheetHint").textContent="From a "+s.roll+" cm roll: cut "+Math.ceil(rc.cut)+" cm off the roll"+(rc.turned?", sheet turned sideways":"")+". About "+Math.round(rc.waste)+"% of that piece is trim.";
+    $("verdict").innerHTML="<b>Cut "+Math.ceil(rc.cut)+" cm off the roll,</b> then trim to "+Math.ceil(c.sheetA)+" × "+Math.ceil(c.sheetB)+" cm. Ribbon: cut "+Math.round(c.ribbon)+" cm"+(s.style==="none"?" (no ribbon chosen)":" including "+s.bow+" cm for the bow")+". Three tape pieces and one tag finish it — about <b>₹"+fmt(cost)+"</b> all in.";}
+  else{$("sheetHint").textContent="This sheet does not fit a "+s.roll+" cm roll either way round. You need a roll at least "+Math.ceil(Math.min(c.sheetA,c.sheetB))+" cm wide.";
+    $("verdict").innerHTML="<b>Too wide for this roll.</b> The sheet is "+Math.ceil(c.sheetA)+" × "+Math.ceil(c.sheetB)+" cm, so the roll must be at least "+Math.ceil(Math.min(c.sheetA,c.sheetB))+" cm wide — or wrap diagonally, or use two sheets joined under the ribbon.";}
+  renderRolls(c);renderBatch(s);renderChecks();
+  $("quickAnswers").innerHTML="Sheet: <b>"+Math.ceil(c.sheetA)+" × "+Math.ceil(c.sheetB)+" cm</b>. Ribbon: <b>"+Math.round(c.ribbon)+" cm</b>. Tape: <b>3 pieces</b>. "+(rc?"Off a "+s.roll+" cm roll that is a <b>"+Math.ceil(rc.cut)+" cm</b> cut with about "+Math.round(rc.waste)+"% trim — save the offcut for tags and small parcels.":"This parcel needs a wider roll than "+s.roll+" cm.");
+}
+function renderRolls(c){
+  var widths=[50,70,100],rows=widths.map(function(rw){return{rw:rw,rc:rollCut(c.sheetA,c.sheetB,rw)};});
+  var best=null;rows.forEach(function(r){if(r.rc&&(!best||r.rc.waste<best.rc.waste))best=r;});
+  $("rollCards").innerHTML=rows.map(function(r){
+    if(!r.rc)return '<div class="card roll"><span class="badge">Does not fit</span><b>'+r.rw+' cm</b><p class="sub">Sheet is wider than this roll both ways round.</p></div>';
+    return '<div class="card roll'+(best&&r.rw===best.rw?" best":"")+'">'+(best&&r.rw===best.rw?'<span class="badge">Least waste</span>':'<span class="badge" style="background:#f7ead2">Roll</span>')+'<b>'+r.rw+' cm</b><p class="sub">Cut <b>'+Math.ceil(r.rc.cut)+' cm</b> off the roll'+(r.rc.turned?" (sheet turned sideways)":"")+'<br>Trim waste about <b>'+Math.round(r.rc.waste)+'%</b></p></div>';
+  }).join("");
+}
+function renderBatch(s){
+  s=s||settings();var paper=0,ribbon=0,count=0;
+  $("batchBody").innerHTML=state.items.map(function(it,i){
+    var c=calc(it.l,it.w,it.h,it.shape||"box",s.style,s.overlap,s.bow);
+    var rc=rollCut(c.sheetA,c.sheetB,s.roll);
+    if(rc)paper+=rc.cut*it.qty;ribbon+=c.ribbon*it.qty;count+=it.qty;
+    return "<tr><td><b>"+escapeHtml(it.name)+"</b></td><td>"+it.l+" × "+it.w+" × "+it.h+"</td><td>"+it.qty+"</td><td>"+Math.ceil(c.sheetA)+" × "+Math.ceil(c.sheetB)+" cm</td><td>"+(rc?Math.ceil(rc.cut*it.qty)+" cm":"roll too narrow")+"</td><td>"+Math.round(c.ribbon*it.qty)+" cm</td><td><button class='del' data-del='"+i+"'>Remove</button></td></tr>";
+  }).join("")||'<tr><td colspan="7">Nothing here yet — add a parcel above and the shopping totals appear.</td></tr>';
+  var cost=paper/100*s.paperPrice+ribbon/100*s.ribbonPrice+count*s.tagPrice;
+  $("bPaper").textContent=(paper/100).toFixed(2)+" m";$("bRibbon").textContent=(ribbon/100).toFixed(2)+" m";
+  $("bTape").textContent=(count*3)+" + "+count;$("bCost").textContent="₹"+fmt(cost);
+  $("stBatch").textContent=count;$("stCost").textContent="₹"+fmt(cost);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-del]"),function(b){b.onclick=function(){state.items.splice(parseInt(b.getAttribute("data-del"),10),1);save();render();toast("Removed from the cutting list");};});
+}
+function escapeHtml(t){return String(t).replace(/[&<>"']/g,function(ch){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});}
+function renderChecks(){
+  $("checks").innerHTML=CHECKS.map(function(t,i){var done=!!state.checks[i];return '<label class="check'+(done?" done":"")+'"><input type="checkbox" data-check="'+i+'"'+(done?" checked":"")+'><span>'+t+"</span></label>";}).join("");
+  var done=CHECKS.filter(function(_,i){return state.checks[i];}).length;
+  $("checkProgress").textContent=done+" of "+CHECKS.length+" done"+(done===CHECKS.length?" — that parcel is ready to give.":"");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-check]"),function(b){b.onchange=function(){state.checks[b.getAttribute("data-check")]=b.checked;save();renderChecks();};});
+}
+$("presets").innerHTML=PRESETS.map(function(p,i){return '<button class="chip" data-preset="'+i+'">'+p[0]+" "+p[1]+"×"+p[2]+"×"+p[3]+"</button>";}).join("");
+Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"),function(b){b.onclick=function(){var p=PRESETS[parseInt(b.getAttribute("data-preset"),10)];$("inL").value=p[1];$("inW").value=p[2];$("inH").value=p[3];$("inShape").value=p[0]==="Bottle"?"cylinder":"box";render();};});
+["inL","inW","inH","inShape","inStyle","inRoll","inOverlap","inBow","inPaperPrice","inRibbonPrice","inTagPrice"].forEach(function(id){$(id).addEventListener("input",render);$(id).addEventListener("change",render);});
+$("addBtn").onclick=function(){
+  var name=$("inName").value.trim()||"Parcel "+(state.items.length+1);
+  state.items.push({name:name,l:num("inL",30),w:num("inW",20),h:num("inH",10),qty:Math.max(1,parseInt($("inQty").value,10)||1),shape:$("inShape").value});
+  $("inName").value="";save();render();toast("Added to the cutting list");
+};
+$("copyBtn").onclick=function(){
+  var s=settings(),paper=0,ribbon=0,count=0,lines=["WrapKit shopping summary"];
+  state.items.forEach(function(it){var c=calc(it.l,it.w,it.h,it.shape||"box",s.style,s.overlap,s.bow);var rc=rollCut(c.sheetA,c.sheetB,s.roll);if(rc)paper+=rc.cut*it.qty;ribbon+=c.ribbon*it.qty;count+=it.qty;lines.push("- "+it.name+" ×"+it.qty+": sheet "+Math.ceil(c.sheetA)+"×"+Math.ceil(c.sheetB)+" cm, ribbon "+Math.round(c.ribbon)+" cm each");});
+  var cost=paper/100*s.paperPrice+ribbon/100*s.ribbonPrice+count*s.tagPrice;
+  lines.push("Buy: "+(paper/100).toFixed(2)+" m paper ("+s.roll+" cm roll), "+(ribbon/100).toFixed(2)+" m ribbon, "+(count*3)+" tape pieces, "+count+" tags. About ₹"+fmt(cost)+".");
+  var text=lines.join("\n");
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){toast("Summary copied");},function(){toast(text);});
+  else toast("Copy not available here");
+};
+$("samplesBtn").onclick=function(){state.items=state.items.filter(function(it){return it.name.indexOf("(sample)")<0;});state.samples=false;save();render();toast("Sample parcels removed");};
+var eraseArmed=false;
+$("eraseBtn").onclick=function(){if(!eraseArmed){eraseArmed=true;$("eraseBtn").textContent="Tap again to erase all";setTimeout(function(){eraseArmed=false;$("eraseBtn").textContent="Erase everything";},3000);return;}state={items:[],checks:{},samples:false};eraseArmed=false;$("eraseBtn").textContent="Erase everything";save();render();toast("Everything erased");};
+$("guideGrid").innerHTML=GUIDES.map(function(g){return '<div class="card"><h3>'+g[0]+"</h3><p>"+g[1]+"</p></div>";}).join("");
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},2600);}
+var COACH=[["Measure the parcel","Length, width, height in centimetres — or tap a common parcel to start. The sheet and ribbon update instantly."],
+["Check your roll","WrapKit shows the cut off your roll and which roll width wastes least, so you buy the right one."],
+["Build the cutting list","Add every parcel, then copy one shopping summary: paper, ribbon, tape, tags and total cost."]];
+var coachStep=0;
+function showCoach(){if(coachStep>=COACH.length){$("coach").classList.remove("show");try{localStorage.setItem("wrapkit_coach","1");}catch(e){}return;}$("coachTitle").textContent=COACH[coachStep][0];$("coachText").textContent=COACH[coachStep][1];$("coachNext").textContent=coachStep===COACH.length-1?"Start wrapping":"Next";$("coach").classList.add("show");}
+$("coachNext").onclick=function(){coachStep++;showCoach();};
+$("coachSkip").onclick=function(){coachStep=COACH.length;showCoach();};
+var seen=false;try{seen=!!localStorage.getItem("wrapkit_seen");}catch(e){}
+function hideIntro(){$("intro").classList.add("hide");try{localStorage.setItem("wrapkit_seen","1");}catch(e){}
+  var coachSeen=false;try{coachSeen=!!localStorage.getItem("wrapkit_coach");}catch(e){}if(!coachSeen)setTimeout(showCoach,500);}
+$("intro").onclick=hideIntro;
+setTimeout(hideIntro,seen?900:3800);
+render();
+</script></body></html>
