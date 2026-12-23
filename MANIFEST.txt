@@ -1,0 +1,7 @@
+WrapKit 1.0.0
+index.html — the app (single file)
+wrapkit-hero.webp — hero photo (AI-generated)
+wrapkit-flatlay.webp — flat-lay photo (AI-generated)
+qa-test.js — 38 headless jsdom assertions
+README.md — overview and maths
+Plus topic notes: PAPER, RIBBON, ROLLS, BATCH, COSTING, CYLINDERS, FINISHING, GUIDES, FAQ, PRIVACY, ACCESSIBILITY, CHANGELOG, CONTRIBUTING, EXAMPLES.
